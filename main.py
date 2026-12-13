@@ -9,6 +9,9 @@ REVIEW = (
 
 
 def main() -> None:
+    # Gate guard: one sentence, at most 25 words, 1-180 characters total.
+    assert len(REVIEW.split()) <= 25
+    assert 1 <= len(REVIEW) + 1 <= 180
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(REVIEW + "\n")
